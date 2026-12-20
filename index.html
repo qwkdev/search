@@ -618,7 +618,10 @@
 				},
 				"aliexpress": "https://www.aliexpress.com/",
 			}
-		]).then(() => { if (!pq.startsWith('-')) resolve(pq); });
+		]).then(() => {
+			search.focus();
+			if (!pq.startsWith('-')) resolve(pq);
+		});
 
 		init([
 			'https://scotpapers.com/qsm.json',
