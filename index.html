@@ -365,6 +365,7 @@
 			}
 		});
 
+		document.addEventListener('keydown', e => search.focus());
 		const pq = decodeURIComponent(window.location.search.slice(1).replace(/\+/g, ' '));
 		if (pq) search.value = pq;
 
@@ -618,10 +619,7 @@
 				},
 				"aliexpress": "https://www.aliexpress.com/",
 			}
-		]).then(() => {
-			search.focus();
-			if (!pq.startsWith('-')) resolve(pq);
-		});
+		]).then(() => { if (!pq.startsWith('-')) resolve(pq); });
 
 		init([
 			'https://scotpapers.com/qsm.json',
